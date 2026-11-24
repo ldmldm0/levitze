@@ -33,4 +33,5 @@ dist-ssr
 .local/
 .npm/
 .profile
+.gitconfig
 image.png
