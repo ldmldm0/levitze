@@ -112,8 +112,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), n8nBridgePlugin()],
   server: {
     allowedHosts: true,
+    cors: true,
   },
   preview: {
     allowedHosts: true,
+    cors: true,
   },
 })
