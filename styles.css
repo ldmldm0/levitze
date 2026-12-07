@@ -59,8 +59,8 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Layout & Radii */
-  --container-max: 1200px;
-  --header-height: 74px;
+  --container-max: 1220px;
+  --header-height: 62px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -187,45 +187,45 @@ button {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
 }
 
 /* Typography Helpers */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .eyebrow::before {
   content: '';
-  width: 24px;
+  width: 20px;
   height: 1px;
   background-color: var(--accent);
 }
 
 .section-title {
-  margin: 0 0 16px;
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  margin: 0 0 12px;
+  font-size: clamp(1.55rem, 2.4vw, 2.2rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .section-lead {
   margin: 0;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-size: clamp(0.93rem, 1.05vw, 1.02rem);
   color: var(--text-secondary);
-  max-width: 660px;
-  line-height: 1.65;
+  max-width: 640px;
+  line-height: 1.62;
 }
 
 /* Buttons */
@@ -233,10 +233,10 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 22px;
+  gap: 8px;
+  padding: 10px 18px;
   border-radius: var(--radius-sm);
-  font-size: 0.925rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   border: 1px solid transparent;
@@ -292,12 +292,12 @@ button {
 }
 
 .btn-sm {
-  padding: 8px 14px;
-  font-size: 0.82rem;
+  padding: 7px 11px;
+  font-size: 0.76rem;
 }
 
 /* ==========================================================================
-   HEADER & CONTROLS (Language ES|EN + Theme Light/Dark)
+   HEADER & CONTROLS (Single-line fit at 100% laptop zoom)
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -305,7 +305,7 @@ button {
   left: 0;
   right: 0;
   height: var(--header-height);
-  z-index: 900;
+  z-index: 40;
   background-color: var(--header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -323,48 +323,48 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 6px;
   background-color: var(--accent);
   display: grid;
   place-items: center;
   color: #ffffff;
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   letter-spacing: -0.04em;
 }
 
 .brand-wordmark {
-  font-size: 1.04rem;
+  font-size: 0.96rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--text-primary);
 }
 
 .brand-sub {
   display: none;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
   border-left: 1px solid var(--border-medium);
-  padding-left: 9px;
+  padding-left: 8px;
   text-transform: uppercase;
 }
 
-@media (min-width: 1320px) {
+@media (min-width: 1400px) {
   .brand-sub {
     display: inline-block;
   }
@@ -373,10 +373,11 @@ button {
 .main-nav {
   display: none;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
+  min-width: 0;
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1060px) {
   .main-nav {
     display: flex;
   }
@@ -384,8 +385,8 @@ button {
 
 .nav-link {
   position: relative;
-  padding: 7px 8px;
-  font-size: 0.8rem;
+  padding: 6px 7px;
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
@@ -406,9 +407,9 @@ button {
 .nav-link.is-active::after {
   content: '';
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 2px;
+  left: 7px;
+  right: 7px;
+  bottom: 1px;
   height: 2px;
   background-color: var(--accent);
   border-radius: 2px;
@@ -417,7 +418,7 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -433,15 +434,15 @@ button {
 }
 
 .lang-btn {
-  padding: 5px 8px;
+  padding: 4px 6px;
   border: none;
   border-radius: 4px;
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   line-height: 1;
   transition: background-color 150ms ease, color 150ms ease;
 }
@@ -457,7 +458,7 @@ button {
 
 .lang-divider {
   width: 1px;
-  height: 12px;
+  height: 11px;
   background-color: var(--border-medium);
   pointer-events: none;
 }
@@ -467,15 +468,15 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 10px;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 500;
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
@@ -490,7 +491,7 @@ button {
   display: none;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 1180px) {
   .theme-toggle .theme-label {
     display: inline;
   }
@@ -516,7 +517,7 @@ button {
   display: none;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 720px) {
   .header-cta {
     display: inline-flex;
   }
@@ -526,15 +527,15 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   color: var(--text-primary);
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1060px) {
   .mobile-menu-btn {
     display: none;
   }
@@ -548,11 +549,11 @@ button {
   right: 0;
   background-color: var(--bg-elevated);
   border-bottom: 1px solid var(--border-medium);
-  padding: 16px 24px 24px;
+  padding: 14px 20px 20px;
   display: none;
   flex-direction: column;
-  gap: 6px;
-  z-index: 890;
+  gap: 5px;
+  z-index: 39;
   box-shadow: var(--shadow-lg);
 }
 
@@ -561,12 +562,12 @@ button {
 }
 
 .mobile-nav .nav-link {
-  padding: 11px 12px;
-  font-size: 0.95rem;
+  padding: 10px 12px;
+  font-size: 0.92rem;
 }
 
 .mobile-nav .btn {
-  margin-top: 10px;
+  margin-top: 8px;
   width: 100%;
 }
 
@@ -575,7 +576,7 @@ button {
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: calc(var(--header-height) + 64px) 0 88px;
+  padding: calc(var(--header-height) + 40px) 0 56px;
   background:
     radial-gradient(ellipse 80% 55% at 75% 15%, var(--hero-glow-primary), transparent 65%),
     radial-gradient(ellipse 65% 50% at 15% 85%, var(--hero-glow-secondary), transparent 65%),
@@ -586,63 +587,63 @@ button {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
+  gap: 36px;
   align-items: center;
 }
 
-@media (min-width: 980px) {
+@media (min-width: 960px) {
   .hero-grid {
     grid-template-columns: 1.12fr 0.88fr;
-    gap: 56px;
+    gap: 44px;
   }
 }
 
 .hero-title {
-  margin: 0 0 22px;
-  font-size: clamp(2.35rem, 4.7vw, 3.85rem);
+  margin: 0 0 16px;
+  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
 .hero-subtitle {
-  margin: 0 0 32px;
-  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  margin: 0 0 24px;
+  font-size: clamp(0.94rem, 1.1vw, 1.03rem);
   color: var(--text-secondary);
-  max-width: 580px;
-  line-height: 1.68;
+  max-width: 560px;
+  line-height: 1.62;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 44px;
+  gap: 10px;
+  margin-bottom: 28px;
 }
 
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  padding-top: 28px;
+  gap: 16px;
+  padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .hero-metric-val {
   font-family: var(--font-mono);
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: 6px;
+  line-height: 1.15;
+  margin-bottom: 4px;
 }
 
 .hero-metric-label {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
 /* Hero Architectural Panel */
@@ -650,7 +651,7 @@ button {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
-  padding: 28px;
+  padding: 20px;
   box-shadow: var(--shadow-md);
 }
 
@@ -658,15 +659,15 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 18px;
-  margin-bottom: 22px;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .visual-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -674,26 +675,26 @@ button {
 
 .visual-region {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-secondary);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
 }
 
 .pipeline-steps {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 
 .pipeline-step {
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  grid-template-columns: 34px 1fr auto;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 11px 13px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -708,11 +709,11 @@ button {
 
 .step-index {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--accent);
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
   background-color: var(--accent-soft);
   display: grid;
@@ -721,7 +722,7 @@ button {
 
 .step-body strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 2px;
@@ -729,38 +730,38 @@ button {
 
 .step-body span {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.77rem;
   color: var(--text-secondary);
 }
 
 .step-arrow {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .visual-footer {
-  margin-top: 20px;
-  padding-top: 16px;
+  margin-top: 15px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 0.8rem;
+  gap: 10px;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
 .visual-footer-tag {
   font-family: var(--font-mono);
   color: var(--text-secondary);
-  font-size: 0.74rem;
+  font-size: 0.71rem;
 }
 
 /* ==========================================================================
    SERVICES PORTFOLIO OVERVIEW (#servicios)
    ========================================================================== */
 .section-block {
-  padding: 96px 0;
+  padding: 68px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -771,8 +772,8 @@ button {
 .section-head {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 48px;
+  gap: 12px;
+  margin-bottom: 34px;
 }
 
 @media (min-width: 860px) {
@@ -786,7 +787,7 @@ button {
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 16px;
 }
 
 @media (min-width: 720px) {
@@ -814,7 +815,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px;
+  padding: 22px;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -822,7 +823,7 @@ button {
   transition: transform 220ms var(--ease-out),
               border-color 220ms var(--ease-out),
               background-color 220ms var(--ease-out);
-  min-height: 256px;
+  min-height: 220px;
 }
 
 .service-card:hover {
@@ -913,7 +914,7 @@ button {
    DEEP-DIVE SERVICE SECTIONS
    ========================================================================== */
 .pillar-section {
-  padding: 100px 0;
+  padding: 68px 0;
   border-bottom: 1px solid var(--border-subtle);
   position: relative;
 }
@@ -925,14 +926,14 @@ button {
 .pillar-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 44px;
+  gap: 36px;
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .pillar-layout {
     grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    gap: 48px;
   }
   .pillar-layout--reverse .pillar-content {
     order: 2;
@@ -944,17 +945,17 @@ button {
 
 .pillar-list {
   list-style: none;
-  margin: 26px 0 32px;
+  margin: 20px 0 24px;
   padding: 0;
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .pillar-list li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  font-size: 0.95rem;
+  gap: 10px;
+  font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
@@ -962,7 +963,7 @@ button {
   content: '';
   width: 6px;
   height: 6px;
-  margin-top: 9px;
+  margin-top: 8px;
   border-radius: 1px;
   background-color: var(--accent);
   flex-shrink: 0;
@@ -971,14 +972,14 @@ button {
 .pillar-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .pillar-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
-  padding: 28px;
+  padding: 22px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -1268,7 +1269,7 @@ button {
    CONTACT SECTION (#contacto)
    ========================================================================== */
 .contact-section {
-  padding: 100px 0 88px;
+  padding: 68px 0 60px;
   background:
     radial-gradient(ellipse 65% 50% at 85% 90%, var(--contact-glow), transparent 65%),
     var(--bg-base);
@@ -1277,22 +1278,22 @@ button {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
+  gap: 36px;
   align-items: start;
 }
 
 @media (min-width: 920px) {
   .contact-grid {
     grid-template-columns: 0.9fr 1.1fr;
-    gap: 64px;
+    gap: 48px;
   }
 }
 
 .contact-meta-list {
   display: grid;
-  gap: 16px;
-  margin-top: 32px;
-  padding-top: 28px;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -1311,7 +1312,7 @@ button {
 }
 
 .contact-meta-item strong {
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   color: var(--text-primary);
 }
 
@@ -1319,7 +1320,7 @@ button {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 24px;
   box-shadow: var(--shadow-md);
 }
 
@@ -1450,17 +1451,17 @@ button {
 }
 
 /* ==========================================================================
-   FLOATING PROACTIVE CHATBOT WIDGET (Dark & Light Adaptive)
+   FLOATING PROACTIVE CHATBOT WIDGET (Compact & Viewport-Safe)
    ========================================================================== */
 .chatbot-root {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 1200;
+  right: 20px;
+  bottom: 18px;
+  z-index: 50;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 10px;
   pointer-events: none;
 }
 
@@ -1471,15 +1472,15 @@ button {
 /* Proactive Speech Bubble */
 .chat-proactive-bubble {
   position: relative;
-  width: min(320px, calc(100vw - 44px));
+  width: min(300px, calc(100vw - 40px));
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 14px 36px 14px 16px;
+  padding: 12px 34px 12px 14px;
   box-shadow: var(--shadow-lg);
   color: var(--text-primary);
-  font-size: 0.86rem;
-  line-height: 1.48;
+  font-size: 0.83rem;
+  line-height: 1.45;
   cursor: pointer;
   opacity: 0;
   transform: translateY(10px) scale(0.97);
@@ -1502,11 +1503,11 @@ button {
 .proactive-section-tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .proactive-bubble-text {
@@ -1516,10 +1517,10 @@ button {
 
 .proactive-close {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
+  top: 7px;
+  right: 7px;
+  width: 22px;
+  height: 22px;
   border-radius: 4px;
   border: none;
   background: transparent;
@@ -1537,8 +1538,8 @@ button {
 /* Launcher Floating Action Button */
 .chat-launcher {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: var(--accent);
@@ -1558,14 +1559,14 @@ button {
   position: absolute;
   top: -3px;
   right: -3px;
-  min-width: 21px;
-  height: 21px;
+  min-width: 20px;
+  height: 20px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
   background-color: var(--badge-bg);
   color: var(--badge-text);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   display: grid;
   place-items: center;
@@ -1579,10 +1580,15 @@ button {
   pointer-events: none;
 }
 
-/* Chat Window Panel */
+/* Chat Window Panel — Compact & Always Inside Viewport */
 .chat-panel {
-  width: min(390px, calc(100vw - 28px));
-  height: min(580px, calc(100vh - 110px));
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
+  z-index: 50;
+  width: min(360px, calc(100vw - 32px));
+  height: min(450px, calc(100vh - 115px));
+  max-height: calc(100vh - 115px);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -1591,7 +1597,7 @@ button {
   flex-direction: column;
   overflow: hidden;
   opacity: 0;
-  transform: translateY(16px) scale(0.97);
+  transform: translateY(14px) scale(0.97);
   visibility: hidden;
   pointer-events: none;
   transition: opacity 220ms var(--ease-out),
@@ -1607,30 +1613,31 @@ button {
 }
 
 .chat-header {
-  padding: 15px 16px;
+  flex-shrink: 0;
+  padding: 11px 14px;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .chat-header-info {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   min-width: 0;
 }
 
 .chat-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background-color: var(--accent);
   color: #ffffff;
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -1642,12 +1649,12 @@ button {
 
 .chat-title {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-primary);
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
 .chat-status-dot {
@@ -1660,7 +1667,7 @@ button {
 
 .chat-context-pill {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1673,8 +1680,8 @@ button {
 }
 
 .chat-close-btn {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -1689,14 +1696,15 @@ button {
   color: var(--text-primary);
 }
 
-/* Messages Stream */
+/* Messages Stream — Scrollable Interior */
 .chat-messages {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   background-color: var(--bg-inset);
 }
 
@@ -1713,9 +1721,9 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 4px 0;
+  margin: 2px 0;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -1730,10 +1738,10 @@ button {
 }
 
 .chat-msg {
-  max-width: 86%;
+  max-width: 88%;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .chat-msg--assistant {
@@ -1745,10 +1753,10 @@ button {
 }
 
 .chat-bubble {
-  padding: 10px 13px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  line-height: 1.46;
   word-wrap: break-word;
 }
 
@@ -1773,7 +1781,7 @@ button {
 
 .chat-time {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   color: var(--text-muted);
   padding: 0 4px;
 }
@@ -1813,11 +1821,12 @@ button {
 
 /* Quick Replies */
 .chat-quick-replies {
+  flex-shrink: 0;
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  gap: 7px;
-  padding: 10px 14px;
+  gap: 6px;
+  padding: 8px 12px;
   background-color: var(--bg-elevated);
   border-top: 1px solid var(--border-subtle);
   scrollbar-width: none;
@@ -1829,12 +1838,12 @@ button {
 
 .quick-chip {
   flex-shrink: 0;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   transition: all 150ms ease;
 }
 
@@ -1846,10 +1855,11 @@ button {
 
 /* Chat Input Bar */
 .chat-form {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
 }
@@ -1857,12 +1867,12 @@ button {
 .chat-input {
   flex: 1;
   min-width: 0;
-  padding: 10px 13px;
+  padding: 9px 11px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-medium);
   background-color: var(--bg-inset);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.84rem;
 }
 
 .chat-input::placeholder {
@@ -1876,8 +1886,8 @@ button {
 }
 
 .chat-send-btn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   border: none;
   background-color: var(--accent);
@@ -1900,18 +1910,21 @@ button {
 /* Mobile Overrides */
 @media (max-width: 520px) {
   .chatbot-root {
-    right: 14px;
+    right: 16px;
     bottom: 14px;
   }
 
   .chat-panel {
-    width: calc(100vw - 28px);
-    height: min(520px, calc(100vh - 96px));
+    right: 16px;
+    bottom: 80px;
+    width: calc(100vw - 32px);
+    height: min(440px, calc(100vh - 108px));
+    max-height: calc(100vh - 108px);
   }
 
   .hero-metrics {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 }
 

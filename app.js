@@ -1442,7 +1442,7 @@
     });
   }
 
-  function setChatOpen(open) {
+  function setChatOpen(open, options = {}) {
     chatState.isOpen = open;
     if (chatPanel) {
       chatPanel.classList.toggle('is-open', open);
@@ -1461,7 +1461,7 @@
       updateBadge();
       hideProactiveBubble();
 
-      if (chatState.history.length === 0) {
+      if (chatState.history.length === 0 && !options.skipAutoGreeting) {
         const secForGreeting = getSectionProactive(chatState.activeSection)
           ? chatState.activeSection
           : 'inicio';
@@ -1483,8 +1483,8 @@
     }
   }
 
-  function openChat() {
-    setChatOpen(true);
+  function openChat(options = {}) {
+    setChatOpen(true, options);
   }
 
   function closeChat() {
@@ -1569,6 +1569,7 @@
 
     const payload = {
       session_id: chatState.sessionId,
+      evento: 'mensaje',
       mensaje,
       historial,
       seccion: chatState.activeSection,
@@ -1622,6 +1623,29 @@
   /* ------------------------------------------------------------------------
      12. WIDGET EVENT LISTENERS & SERVICE CTA TRIGGERS
      ------------------------------------------------------------------------ */
+  const SERVICE_INQUIRY_PROMPTS = {
+    prospekta: {
+      es: 'Quiero información sobre Prospekta B2B',
+      en: 'I want information about Prospekta B2B'
+    },
+    agentes: {
+      es: 'Quiero información sobre Agentes de IA & Automatización',
+      en: 'I want information about AI Agents & Automation'
+    },
+    videos: {
+      es: 'Quiero información sobre Videos con IA & Producción Audiovisual',
+      en: 'I want information about AI Videos & Audiovisual Production'
+    },
+    contenidos: {
+      es: 'Quiero información sobre Desarrollo de Contenidos & Medios',
+      en: 'I want information about Content Development & Media'
+    },
+    'mexico-industry': {
+      es: 'Quiero información sobre México Industry',
+      en: 'I want information about Mexico Industry'
+    }
+  };
+
   if (chatLauncher) {
     chatLauncher.addEventListener('click', () => {
       setChatOpen(!chatState.isOpen);
@@ -1668,29 +1692,27 @@
   document.querySelectorAll('[data-chat-section]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetSection = btn.getAttribute('data-chat-section');
-      if (targetSection && SECTION_META[targetSection]) {
-        chatState.activeSection = targetSection;
-        if (chatActiveSectionLabel) {
-          chatActiveSectionLabel.textContent = getSectionLabel(targetSection);
-        }
-        renderQuickReplies(targetSection);
-        openChat();
+      if (!targetSection || !SECTION_META[targetSection]) return;
 
-        const proactiveMsg = getSectionProactive(targetSection);
-        if (proactiveMsg && !chatState.shownProactiveSections.has(targetSection)) {
-          chatState.shownProactiveSections.add(targetSection);
-          saveShownSections(chatState.shownProactiveSections);
-          if (chatState.history.length > 0) {
-            appendSectionDivider(targetSection);
-          }
-          appendMessage('assistant', proactiveMsg, { proactiveSection: targetSection });
-          chatState.history.push({
-            role: 'assistant',
-            content: proactiveMsg,
-            proactiveSection: targetSection
-          });
-        }
+      chatState.activeSection = targetSection;
+      chatState.shownProactiveSections.add(targetSection);
+      saveShownSections(chatState.shownProactiveSections);
+
+      if (chatActiveSectionLabel) {
+        chatActiveSectionLabel.textContent = getSectionLabel(targetSection);
       }
+      renderQuickReplies(targetSection);
+      openChat({ skipAutoGreeting: true });
+
+      const promptConfig = SERVICE_INQUIRY_PROMPTS[targetSection];
+      const serviceName = getSectionLabel(targetSection);
+      const inquiryMessage = promptConfig
+        ? promptConfig[appState.lang] || promptConfig.es
+        : appState.lang === 'en'
+          ? `I want information about ${serviceName}`
+          : `Quiero información sobre ${serviceName}`;
+
+      sendUserMessage(inquiryMessage);
     });
   });
 
@@ -1737,7 +1759,7 @@
       },
       {
         root: null,
-        rootMargin: '-74px 0px -15% 0px',
+        rootMargin: '-62px 0px -15% 0px',
         threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.8]
       }
     );
