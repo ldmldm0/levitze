@@ -8,7 +8,7 @@
 
   const WEBHOOK_URL = 'https://b2b-n8n.c4adol.easypanel.host/webhook/levitze-chatbot';
   const DWELL_MS = 2000;
-  const THEME_KEY = 'levitze_theme';
+  const THEME_KEY = 'levitze_theme_v2';
   const LANG_KEY = 'levitze_lang';
   const SESSION_ID_KEY = 'levitze_chat_session_id';
   const SHOWN_SECTIONS_KEY = 'levitze_proactive_shown_v1';
@@ -856,7 +856,7 @@
   }
 
   const appState = {
-    theme: readStored(THEME_KEY, ['dark', 'light'], 'dark'),
+    theme: readStored(THEME_KEY, ['dark', 'light'], 'light'),
     lang: readStored(LANG_KEY, ['es', 'en'], 'es'),
     activeSector: 'automotriz',
     activeVideo: 'producto'
@@ -898,7 +898,7 @@
   const themeToggleLabel = document.getElementById('theme-toggle-label');
 
   function applyTheme(theme) {
-    appState.theme = theme === 'light' ? 'light' : 'dark';
+    appState.theme = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', appState.theme);
     writeStored(THEME_KEY, appState.theme);
     updateThemeButtonCopy();

@@ -5,8 +5,8 @@ Landing page moderna en HTML, CSS y JavaScript puro para **Levitze (B2B Industri
 ## Estructura
 
 - `index.html`: Maquetación semántica con header fijo (`ES | EN`, toggle `Light / Dark`), secciones `#inicio`, `#servicios`, `#prospekta`, `#agentes`, `#videos`, `#contenidos`, `#mexico-industry` y `#contacto`, más el widget flotante del chatbot.
-- `styles.css`: Sistema de diseño responsivo con variables CSS para modo oscuro (por defecto) y modo claro (`[data-theme="light"]`), aplicado tanto a la página como al chatbot.
-- `app.js`: Persistencia en `localStorage` (`levitze_theme`, `levitze_lang`), traducción completa `ES / EN`, detección de sección activa con `IntersectionObserver`, saludo proactivo contextual tras 2 segundos (sin repetición por sesión) e integración `POST` con el webhook de n8n.
+- `styles.css`: Sistema de diseño responsivo con variables CSS para modo claro por defecto (`[data-theme="light"]`, fondo blanco) y modo oscuro (`[data-theme="dark"]`), aplicado tanto a la página como al chatbot.
+- `app.js`: Persistencia en `localStorage` (`levitze_theme_v2`, `levitze_lang`), traducción completa `ES / EN`, detección de sección activa con `IntersectionObserver`, saludo proactivo contextual tras 2 segundos (sin repetición por sesión) e integración `POST` con el webhook de n8n.
 
 ## Chatbot n8n
 

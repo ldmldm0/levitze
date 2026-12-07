@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,10 +12,8 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem('levitze_theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
+        var t = localStorage.getItem('levitze_theme_v2');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
         var l = localStorage.getItem('levitze_lang');
         if (l === 'en' || l === 'es') {
           document.documentElement.setAttribute('lang', l);
@@ -81,7 +79,7 @@
           type="button"
           class="theme-toggle"
           id="theme-toggle"
-          aria-label="Cambiar a modo claro"
+          aria-label="Cambiar a modo oscuro"
           title="Cambiar tema claro / oscuro"
         >
           <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,7 +96,7 @@
           <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <span class="theme-label" id="theme-toggle-label">Oscuro</span>
+          <span class="theme-label" id="theme-toggle-label">Claro</span>
         </button>
 
         <a href="#contacto" class="btn btn-primary btn-sm header-cta" data-i18n="header.cta">Solicitar diagnóstico</a>
