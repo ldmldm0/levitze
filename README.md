@@ -1,20 +1,28 @@
-# PROSPEKTA — Inteligencia Comercial B2B
+# Levitze — B2B Industrial Marketing Landing Page
 
-**Encuentra · Conecta · Crece | By Fiumi & Levitze**
+Landing page moderna en HTML, CSS y JavaScript puro para **Levitze (B2B Industrial Marketing)**, con un widget de chatbot flotante proactivo conectado a n8n.
 
-Plataforma web B2B construida con **React 19 + Vite 8 + Tailwind CSS v4 + lucide-react + xlsx**, bilingüe (**ES/EN**) y tema oscuro por defecto con selector claro/oscuro.
+## Estructura
 
-## Scripts
+- `index.html`: Maquetación semántica con header fijo y secciones `#inicio`, `#servicios`, `#prospekta`, `#agentes`, `#videos`, `#contenidos`, `#mexico-industry` y `#contacto`.
+- `styles.css`: Sistema de diseño oscuro/corporativo responsivo.
+- `app.js`: Detección de sección activa con `IntersectionObserver`, saludo proactivo contextual tras 2 segundos (sin repetición por sesión) e integración `POST` con el webhook de n8n.
 
-- `npm run dev` — Inicia el servidor de desarrollo Vite junto al middleware `n8nBridgePlugin()` (`/api/n8n/<endpoint>` -> `https://b2b-n8n.c4adol.easypanel.host/webhook/<endpoint>`).
-- `npm run build` — Genera el bundle de producción en `dist/`.
-- `npm run preview` — Previsualiza el build de producción con soporte de `n8nBridgePlugin()`.
-- `npm run lint` — Ejecuta `oxlint`.
+## Chatbot n8n
 
-## Arquitectura Principal
+Endpoint configurado en `app.js`:
+```text
+https://b2b-n8n.c4adol.easypanel.host/webhook/levitze-chatbot
+```
 
-- `vite.config.js`: Plugin `n8nBridgePlugin()` para proxy CORS fallback sin timeouts cortos.
-- `src/services/api.js`: Cliente `postToN8n` conectado a los 8 webhooks de producción de n8n con fallback automático a `/api/n8n/<endpoint>`.
-- `src/context/AuthContext.jsx` & `src/utils/session.js`: Autenticación por rol (`admin`/`superadmin` y `cliente`) con sesión segura en `sessionStorage` de 30 minutos renovable por actividad.
-- `src/context/DataContext.jsx`: Sincronización paralela (`mis-datos` + `gestion-empresas`), estados independientes para Búsqueda Exploratoria y Específica, cronómetro `mm:ss` y sondeo automático cada 15 segundos (hasta 120 minutos).
-- `src/components/`: `PrivateTopbar` (campana "Actividad en Vivo" + "Recargar Créditos"), `SearchFormsPanel`, `MyCompaniesCard` (importación manual, texto pegado y `.xlsx`/`.xls`/`.csv`/`.txt`), `ResultsTableSection` (100% de registros, filtros combinables, etiqueta "Nuevo" del día, exportación CSV/Excel y soft delete) y `LandingModals`.
+Payload JSON enviado por cada mensaje:
+```json
+{
+  "session_id": "...",
+  "mensaje": "...",
+  "historial": [],
+  "seccion": "prospekta",
+  "url": "https://...",
+  "titulo": "Levitze — B2B Industrial Marketing | México y Latinoamérica"
+}
+```
