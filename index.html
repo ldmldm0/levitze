@@ -1,13 +1,28 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Levitze — B2B Industrial Marketing | México y Latinoamérica</title>
   <meta
     name="description"
+    id="meta-description"
     content="Levitze impulsa la generación de demanda y posicionamiento corporativo B2B en el sector industrial de México y Latinoamérica: Prospekta B2B, Agentes de IA, Videos con IA, Contenidos Técnicos y México Industry."
   />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('levitze_theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+        var l = localStorage.getItem('levitze_lang');
+        if (l === 'en' || l === 'es') {
+          document.documentElement.setAttribute('lang', l);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,22 +40,69 @@
       <a href="#inicio" class="brand-logo" aria-label="Levitze Inicio">
         <span class="brand-mark" aria-hidden="true">L</span>
         <span class="brand-wordmark">LEVITZE</span>
-        <span class="brand-sub">B2B Industrial</span>
+        <span class="brand-sub" data-i18n="brand.sub">B2B Industrial</span>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a class="nav-link is-active" href="#inicio" data-nav="inicio">Inicio</a>
-        <a class="nav-link" href="#servicios" data-nav="servicios">Servicios</a>
-        <a class="nav-link" href="#prospekta" data-nav="prospekta">Prospekta B2B</a>
-        <a class="nav-link" href="#agentes" data-nav="agentes">Agentes IA</a>
-        <a class="nav-link" href="#videos" data-nav="videos">Videos IA</a>
-        <a class="nav-link" href="#contenidos" data-nav="contenidos">Contenidos</a>
-        <a class="nav-link" href="#mexico-industry" data-nav="mexico-industry">México Industry</a>
-        <a class="nav-link" href="#contacto" data-nav="contacto">Contacto</a>
+        <a class="nav-link is-active" href="#inicio" data-nav="inicio" data-i18n="nav.inicio">Inicio</a>
+        <a class="nav-link" href="#servicios" data-nav="servicios" data-i18n="nav.servicios">Servicios</a>
+        <a class="nav-link" href="#prospekta" data-nav="prospekta" data-i18n="nav.prospekta">Prospekta B2B</a>
+        <a class="nav-link" href="#agentes" data-nav="agentes" data-i18n="nav.agentes">Agentes IA</a>
+        <a class="nav-link" href="#videos" data-nav="videos" data-i18n="nav.videos">Videos IA</a>
+        <a class="nav-link" href="#contenidos" data-nav="contenidos" data-i18n="nav.contenidos">Contenidos</a>
+        <a class="nav-link" href="#mexico-industry" data-nav="mexico-industry" data-i18n="nav.mexicoIndustry">México Industry</a>
+        <a class="nav-link" href="#contacto" data-nav="contacto" data-i18n="nav.contacto">Contacto</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#contacto" class="btn btn-primary btn-sm header-cta">Solicitar diagnóstico</a>
+        <!-- Selector de Idioma ES | EN -->
+        <div class="lang-switcher" role="group" aria-label="Selector de idioma">
+          <button
+            type="button"
+            class="lang-btn is-active"
+            id="lang-es"
+            data-lang="es"
+            aria-pressed="true"
+            title="Español"
+          >ES</button>
+          <span class="lang-divider" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="lang-btn"
+            id="lang-en"
+            data-lang="en"
+            aria-pressed="false"
+            title="English"
+          >EN</button>
+        </div>
+
+        <!-- Selector de Tema Claro / Oscuro -->
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Cambiar a modo claro"
+          title="Cambiar tema claro / oscuro"
+        >
+          <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="theme-toggle-label">Oscuro</span>
+        </button>
+
+        <a href="#contacto" class="btn btn-primary btn-sm header-cta" data-i18n="header.cta">Solicitar diagnóstico</a>
+
         <button
           type="button"
           class="mobile-menu-btn"
@@ -49,7 +111,7 @@
           aria-expanded="false"
           aria-controls="mobile-nav"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -61,15 +123,15 @@
 
   <!-- Menú móvil -->
   <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
-    <a class="nav-link" href="#inicio" data-nav="inicio">Inicio</a>
-    <a class="nav-link" href="#servicios" data-nav="servicios">Servicios</a>
-    <a class="nav-link" href="#prospekta" data-nav="prospekta">Prospekta B2B</a>
-    <a class="nav-link" href="#agentes" data-nav="agentes">Agentes IA</a>
-    <a class="nav-link" href="#videos" data-nav="videos">Videos IA</a>
-    <a class="nav-link" href="#contenidos" data-nav="contenidos">Contenidos</a>
-    <a class="nav-link" href="#mexico-industry" data-nav="mexico-industry">México Industry</a>
-    <a class="nav-link" href="#contacto" data-nav="contacto">Contacto</a>
-    <a href="#contacto" class="btn btn-primary">Solicitar diagnóstico</a>
+    <a class="nav-link" href="#inicio" data-nav="inicio" data-i18n="nav.inicio">Inicio</a>
+    <a class="nav-link" href="#servicios" data-nav="servicios" data-i18n="nav.servicios">Servicios</a>
+    <a class="nav-link" href="#prospekta" data-nav="prospekta" data-i18n="nav.prospekta">Prospekta B2B</a>
+    <a class="nav-link" href="#agentes" data-nav="agentes" data-i18n="nav.agentes">Agentes IA</a>
+    <a class="nav-link" href="#videos" data-nav="videos" data-i18n="nav.videos">Videos IA</a>
+    <a class="nav-link" href="#contenidos" data-nav="contenidos" data-i18n="nav.contenidos">Contenidos</a>
+    <a class="nav-link" href="#mexico-industry" data-nav="mexico-industry" data-i18n="nav.mexicoIndustry">México Industry</a>
+    <a class="nav-link" href="#contacto" data-nav="contacto" data-i18n="nav.contacto">Contacto</a>
+    <a href="#contacto" class="btn btn-primary" data-i18n="header.cta">Solicitar diagnóstico</a>
   </nav>
 
   <main>
@@ -79,44 +141,44 @@
     <section id="inicio" class="hero-section" data-section-label="Inicio">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">B2B Industrial Marketing · México &amp; LATAM</div>
-          <h1 class="hero-title">
+          <div class="eyebrow" data-i18n="hero.eyebrow">B2B Industrial Marketing · México &amp; LATAM</div>
+          <h1 class="hero-title" data-i18n="hero.title">
             Generación de demanda y posicionamiento corporativo para la industria B2B.
           </h1>
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
             Marketing diseñado exclusivamente para proveedores de maquinaria, equipo, materiales, software y servicios que venden a plantas de manufactura en México y Latinoamérica. Combinamos inteligencia comercial, contenido técnico, medios industriales y agentes de IA.
           </p>
 
           <div class="hero-actions">
             <a href="#contacto" class="btn btn-primary">
-              Hablar con un especialista
+              <span data-i18n="hero.ctaPrimary">Hablar con un especialista</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#servicios" class="btn btn-secondary">Explorar portafolio</a>
+            <a href="#servicios" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Explorar portafolio</a>
           </div>
 
           <div class="hero-metrics">
             <div>
-              <div class="hero-metric-val">30+ años</div>
-              <div class="hero-metric-label">Experiencia en marketing industrial binacional EE. UU. – México</div>
+              <div class="hero-metric-val" data-i18n="hero.metric1Val">30+ años</div>
+              <div class="hero-metric-label" data-i18n="hero.metric1Label">Experiencia en marketing industrial binacional EE. UU. – México</div>
             </div>
             <div>
               <div class="hero-metric-val">7×</div>
-              <div class="hero-metric-label">Mayor probabilidad de calificar leads al responder en menos de 1 h</div>
+              <div class="hero-metric-label" data-i18n="hero.metric2Label">Mayor probabilidad de calificar leads al responder en menos de 1 h</div>
             </div>
             <div>
-              <div class="hero-metric-val">5 pilares</div>
-              <div class="hero-metric-label">Datos B2B, IA conversacional, video, editorial y México Industry</div>
+              <div class="hero-metric-val" data-i18n="hero.metric3Val">5 pilares</div>
+              <div class="hero-metric-label" data-i18n="hero.metric3Label">Datos B2B, IA conversacional, video, editorial y México Industry</div>
             </div>
           </div>
         </div>
 
         <aside class="hero-visual" aria-label="Arquitectura de crecimiento industrial Levitze">
           <div class="visual-header">
-            <span class="visual-label">Sistema de Demanda Industrial</span>
+            <span class="visual-label" data-i18n="hero.visualLabel">Sistema de Demanda Industrial</span>
             <span class="visual-region">MX · LATAM · US</span>
           </div>
 
@@ -125,7 +187,7 @@
               <span class="step-index">01</span>
               <span class="step-body">
                 <strong>Prospekta B2B</strong>
-                <span>Identifica plantas, proyectos y tomadores de decisión verificados</span>
+                <span data-i18n="hero.pipe1Desc">Identifica plantas, proyectos y tomadores de decisión verificados</span>
               </span>
               <span class="step-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -133,8 +195,8 @@
             <a href="#contenidos" class="pipeline-step">
               <span class="step-index">02</span>
               <span class="step-body">
-                <strong>Contenidos &amp; Videos con IA</strong>
-                <span>Copy técnico y piezas audiovisuales que hablan el idioma de ingeniería</span>
+                <strong data-i18n="hero.pipe2Title">Contenidos &amp; Videos con IA</strong>
+                <span data-i18n="hero.pipe2Desc">Copy técnico y piezas audiovisuales que hablan el idioma de ingeniería</span>
               </span>
               <span class="step-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -142,8 +204,8 @@
             <a href="#mexico-industry" class="pipeline-step">
               <span class="step-index">03</span>
               <span class="step-body">
-                <strong>México Industry</strong>
-                <span>Presencia editorial, directorio y pauta frente a directivos manufactureros</span>
+                <strong data-i18n="nav.mexicoIndustry">México Industry</strong>
+                <span data-i18n="hero.pipe3Desc">Presencia editorial, directorio y pauta frente a directivos manufactureros</span>
               </span>
               <span class="step-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -151,124 +213,119 @@
             <a href="#agentes" class="pipeline-step">
               <span class="step-index">04</span>
               <span class="step-body">
-                <strong>Agentes de IA &amp; Automatización</strong>
-                <span>Seguimiento inmediato 24/7, calificación BANT y agenda comercial</span>
+                <strong data-i18n="hero.pipe4Title">Agentes de IA &amp; Automatización</strong>
+                <span data-i18n="hero.pipe4Desc">Seguimiento inmediato 24/7, calificación BANT y agenda comercial</span>
               </span>
               <span class="step-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
 
           <div class="visual-footer">
-            <span>Comité de compra industrial completo</span>
-            <span class="visual-footer-tag">Ingeniería · Compras · Planta</span>
+            <span data-i18n="hero.visualFooter">Comité de compra industrial completo</span>
+            <span class="visual-footer-tag" data-i18n="hero.visualFooterTag">Ingeniería · Compras · Planta</span>
           </div>
         </aside>
       </div>
     </section>
 
     <!-- ====================================================================
-         #servicios — PORTAFOLIO DE SERVICIOS (Grid de tarjetas interactivas)
+         #servicios — PORTAFOLIO DE SERVICIOS
          ==================================================================== -->
     <section id="servicios" class="section-block section-block--alt" data-section-label="Servicios">
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <div class="eyebrow">Portafolio de Servicios</div>
-            <h2 class="section-title">Cinco capacidades conectadas para acelerar tus ventas industriales</h2>
+            <div class="eyebrow" data-i18n="services.eyebrow">Portafolio de Servicios</div>
+            <h2 class="section-title" data-i18n="services.title">Cinco capacidades conectadas para acelerar tus ventas industriales</h2>
           </div>
-          <p class="section-lead">
+          <p class="section-lead" data-i18n="services.lead">
             Activa un pilar de forma independiente o intégralos en un programa completo de atracción, posicionamiento y conversión B2B.
           </p>
         </div>
 
         <div class="services-grid">
-          <!-- 1. Prospekta B2B -->
           <article class="service-card">
             <div>
               <div class="service-card-top">
                 <span class="service-num">01</span>
-                <span class="service-tag">Datos &amp; Inteligencia</span>
+                <span class="service-tag" data-i18n="services.c1Tag">Datos &amp; Inteligencia</span>
               </div>
               <h3>Prospekta B2B</h3>
-              <p>
+              <p data-i18n="services.c1Desc">
                 Inteligencia comercial y bases de datos verificadas B2B para identificar plantas de manufactura, perfiles de compra y decisores clave en México y Latinoamérica.
               </p>
             </div>
             <div class="service-card-footer">
-              <a href="#prospekta" class="card-link">Ver detalle &rarr;</a>
-              <button type="button" class="card-ask-btn" data-chat-section="prospekta">Consultar IA</button>
+              <a href="#prospekta" class="card-link"><span data-i18n="services.viewDetails">Ver detalle</span> &rarr;</a>
+              <button type="button" class="card-ask-btn" data-chat-section="prospekta" data-i18n="services.askAi">Consultar IA</button>
             </div>
           </article>
 
-          <!-- 2. Agentes de IA -->
           <article class="service-card">
             <div>
               <div class="service-card-top">
                 <span class="service-num">02</span>
-                <span class="service-tag">IA &amp; Conversión</span>
+                <span class="service-tag" data-i18n="services.c2Tag">IA &amp; Conversión</span>
               </div>
-              <h3>Agentes de IA &amp; Automatización</h3>
-              <p>
+              <h3 data-i18n="services.c2Title">Agentes de IA &amp; Automatización</h3>
+              <p data-i18n="services.c2Desc">
                 Chatbots web, agentes de voz y flujos inteligentes bilingües (ES/EN) que atienden, califican prospectos 24/7 y agendan reuniones con tu equipo comercial.
               </p>
             </div>
             <div class="service-card-footer">
-              <a href="#agentes" class="card-link">Ver detalle &rarr;</a>
-              <button type="button" class="card-ask-btn" data-chat-section="agentes">Consultar IA</button>
+              <a href="#agentes" class="card-link"><span data-i18n="services.viewDetails">Ver detalle</span> &rarr;</a>
+              <button type="button" class="card-ask-btn" data-chat-section="agentes" data-i18n="services.askAi">Consultar IA</button>
             </div>
           </article>
 
-          <!-- 3. Videos con IA -->
           <article class="service-card">
             <div>
               <div class="service-card-top">
                 <span class="service-num">03</span>
-                <span class="service-tag">Audiovisual IA</span>
+                <span class="service-tag" data-i18n="services.c3Tag">Audiovisual IA</span>
               </div>
-              <h3>Videos con IA &amp; Producción Audiovisual</h3>
-              <p>
+              <h3 data-i18n="services.c3Title">Videos con IA &amp; Producción Audiovisual</h3>
+              <p data-i18n="services.c3Desc">
                 Videos corporativos, de producto, aplicación y explicativos generados con IA: más ágiles, escalables y rentables que las producciones tradicionales.
               </p>
             </div>
             <div class="service-card-footer">
-              <a href="#videos" class="card-link">Ver detalle &rarr;</a>
-              <button type="button" class="card-ask-btn" data-chat-section="videos">Consultar IA</button>
+              <a href="#videos" class="card-link"><span data-i18n="services.viewDetails">Ver detalle</span> &rarr;</a>
+              <button type="button" class="card-ask-btn" data-chat-section="videos" data-i18n="services.askAi">Consultar IA</button>
             </div>
           </article>
 
-          <!-- 4. Contenidos -->
           <article class="service-card">
             <div>
               <div class="service-card-top">
                 <span class="service-num">04</span>
-                <span class="service-tag">Editorial B2B</span>
+                <span class="service-tag" data-i18n="services.c4Tag">Editorial B2B</span>
               </div>
-              <h3>Desarrollo de Contenidos &amp; Medios</h3>
-              <p>
+              <h3 data-i18n="services.c4Title">Desarrollo de Contenidos &amp; Medios</h3>
+              <p data-i18n="services.c4Desc">
                 Estrategia editorial, copywriting técnico para ingenieros y compradores, brochures, artículos especializados, revistas y campañas de publicidad B2B bilingües.
               </p>
             </div>
             <div class="service-card-footer">
-              <a href="#contenidos" class="card-link">Ver detalle &rarr;</a>
-              <button type="button" class="card-ask-btn" data-chat-section="contenidos">Consultar IA</button>
+              <a href="#contenidos" class="card-link"><span data-i18n="services.viewDetails">Ver detalle</span> &rarr;</a>
+              <button type="button" class="card-ask-btn" data-chat-section="contenidos" data-i18n="services.askAi">Consultar IA</button>
             </div>
           </article>
 
-          <!-- 5. México Industry -->
           <article class="service-card">
             <div>
               <div class="service-card-top">
                 <span class="service-num">05</span>
-                <span class="service-tag">Ecosistema Manufacturero</span>
+                <span class="service-tag" data-i18n="services.c5Tag">Ecosistema Manufacturero</span>
               </div>
-              <h3>México Industry</h3>
-              <p>
+              <h3 data-i18n="nav.mexicoIndustry">México Industry</h3>
+              <p data-i18n="services.c5Desc">
                 Cobertura industrial, directorio especializado y visibilidad de alto impacto frente a los tomadores de decisión del sector manufacturero en todo México.
               </p>
             </div>
             <div class="service-card-footer">
-              <a href="#mexico-industry" class="card-link">Ver detalle &rarr;</a>
-              <button type="button" class="card-ask-btn" data-chat-section="mexico-industry">Consultar IA</button>
+              <a href="#mexico-industry" class="card-link"><span data-i18n="services.viewDetails">Ver detalle</span> &rarr;</a>
+              <button type="button" class="card-ask-btn" data-chat-section="mexico-industry" data-i18n="services.askAi">Consultar IA</button>
             </div>
           </article>
         </div>
@@ -282,21 +339,21 @@
       <div class="container pillar-layout">
         <div class="pillar-content">
           <div class="eyebrow">01 · Prospekta B2B</div>
-          <h2 class="section-title">Inteligencia comercial y bases de datos verificadas B2B</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="prospekta.title">Inteligencia comercial y bases de datos verificadas B2B</h2>
+          <p class="section-lead" data-i18n="prospekta.lead">
             Deja de perder tiempo buscando contactos desactualizados. Segmentamos cuentas objetivo por parque industrial, giro manufacturero, tamaño de planta y puesto dentro del comité de compra.
           </p>
 
           <ul class="pillar-list">
-            <li>Directorios enriquecidos y verificados de plantas industriales en México y Latinoamérica.</li>
-            <li>Mapeo de comité de compra: Ingeniería, Mantenimiento, Producción, Compras y Dirección de Planta.</li>
-            <li>Listas listas para activar campañas outbound, LinkedIn ABM y secuencias en tu CRM.</li>
-            <li>Actualización continua para maximizar entregabilidad y tasa de respuesta comercial.</li>
+            <li data-i18n="prospekta.b1">Directorios enriquecidos y verificados de plantas industriales en México y Latinoamérica.</li>
+            <li data-i18n="prospekta.b2">Mapeo de comité de compra: Ingeniería, Mantenimiento, Producción, Compras y Dirección de Planta.</li>
+            <li data-i18n="prospekta.b3">Listas listas para activar campañas outbound, LinkedIn ABM y secuencias en tu CRM.</li>
+            <li data-i18n="prospekta.b4">Actualización continua para maximizar entregabilidad y tasa de respuesta comercial.</li>
           </ul>
 
           <div class="pillar-actions">
-            <a href="#contacto" class="btn btn-primary">Solicitar muestra de base B2B</a>
-            <button type="button" class="btn btn-secondary" data-chat-section="prospekta">
+            <a href="#contacto" class="btn btn-primary" data-i18n="prospekta.cta1">Solicitar muestra de base B2B</a>
+            <button type="button" class="btn btn-secondary" data-chat-section="prospekta" data-i18n="prospekta.cta2">
               Consultar cobertura con IA
             </button>
           </div>
@@ -304,20 +361,18 @@
 
         <div class="pillar-panel" aria-label="Vista previa interactiva de segmentación Prospekta B2B">
           <div class="panel-topbar">
-            <span class="panel-title">Segmentador Prospekta B2B</span>
-            <span class="panel-meta" id="prospekta-count">3 perfiles activos</span>
+            <span class="panel-title" data-i18n="prospekta.panelTitle">Segmentador Prospekta B2B</span>
+            <span class="panel-meta" id="prospekta-count">3 perfiles de muestra</span>
           </div>
 
           <div class="filter-chips" role="tablist" aria-label="Filtrar sector industrial">
-            <button type="button" class="filter-chip is-active" data-sector="automotriz">Automotriz</button>
-            <button type="button" class="filter-chip" data-sector="aeroespacial">Aeroespacial</button>
-            <button type="button" class="filter-chip" data-sector="electronica">Electrónica</button>
-            <button type="button" class="filter-chip" data-sector="alimentos">Alimentos y Bebidas</button>
+            <button type="button" class="filter-chip is-active" data-sector="automotriz" data-i18n="sectors.automotriz">Automotriz</button>
+            <button type="button" class="filter-chip" data-sector="aeroespacial" data-i18n="sectors.aeroespacial">Aeroespacial</button>
+            <button type="button" class="filter-chip" data-sector="electronica" data-i18n="sectors.electronica">Electrónica</button>
+            <button type="button" class="filter-chip" data-sector="alimentos" data-i18n="sectors.alimentos">Alimentos y Bebidas</button>
           </div>
 
-          <div class="prospect-rows" id="prospekta-rows">
-            <!-- Renderizado dinámico por app.js -->
-          </div>
+          <div class="prospect-rows" id="prospekta-rows"></div>
         </div>
       </div>
     </section>
@@ -328,22 +383,22 @@
     <section id="agentes" class="pillar-section" data-section-label="Agentes de IA">
       <div class="container pillar-layout pillar-layout--reverse">
         <div class="pillar-content">
-          <div class="eyebrow">02 · Agentes de IA &amp; Automatización</div>
-          <h2 class="section-title">Chatbots web, agentes de voz y flujos inteligentes 24/7</h2>
-          <p class="section-lead">
+          <div class="eyebrow" data-i18n="agentes.eyebrow">02 · Agentes de IA &amp; Automatización</div>
+          <h2 class="section-title" data-i18n="agentes.title">Chatbots web, agentes de voz y flujos inteligentes 24/7</h2>
+          <p class="section-lead" data-i18n="agentes.lead">
             Los leads industriales se enfrían rápido. Desarrollamos agentes de IA a la medida que responden al instante en español e inglés, pre-califican oportunidades y entregan contexto completo a ventas.
           </p>
 
           <ul class="pillar-list">
-            <li>Agentes de preventa web y WhatsApp que califican por presupuesto, autoridad, necesidad y plazo (BANT).</li>
-            <li>Agentes de voz con IA para seguimiento inmediato de leads de ferias, pauta y México Industry.</li>
-            <li>Asistentes de soporte postventa y bases de conocimiento técnico interno para distribuidores.</li>
-            <li>Integración nativa con n8n, HubSpot, Salesforce, Pipedrive y calendarios comerciales.</li>
+            <li data-i18n="agentes.b1">Agentes de preventa web y WhatsApp que califican por presupuesto, autoridad, necesidad y plazo (BANT).</li>
+            <li data-i18n="agentes.b2">Agentes de voz con IA para seguimiento inmediato de leads de ferias, pauta y México Industry.</li>
+            <li data-i18n="agentes.b3">Asistentes de soporte postventa y bases de conocimiento técnico interno para distribuidores.</li>
+            <li data-i18n="agentes.b4">Integración nativa con n8n, HubSpot, Salesforce, Pipedrive y calendarios comerciales.</li>
           </ul>
 
           <div class="pillar-actions">
-            <a href="#contacto" class="btn btn-primary">Diseñar mi agente de IA</a>
-            <button type="button" class="btn btn-secondary" data-chat-section="agentes">
+            <a href="#contacto" class="btn btn-primary" data-i18n="agentes.cta1">Diseñar mi agente de IA</a>
+            <button type="button" class="btn btn-secondary" data-chat-section="agentes" data-i18n="agentes.cta2">
               Probar asistente en vivo
             </button>
           </div>
@@ -351,20 +406,20 @@
 
         <div class="pillar-panel" aria-label="Impacto de respuesta inmediata con Agentes de IA">
           <div class="panel-topbar">
-            <span class="panel-title">Velocidad de Respuesta Comercial</span>
+            <span class="panel-title" data-i18n="agentes.panelTitle">Velocidad de Respuesta Comercial</span>
             <span class="panel-meta">ES · EN · 24/7</span>
           </div>
 
           <div class="stat-grid">
             <div class="stat-box">
               <div class="stat-box-num">7×</div>
-              <div class="stat-box-desc">
+              <div class="stat-box-desc" data-i18n="agentes.stat1">
                 Las empresas que contactan a un lead en la primera hora tienen casi 7× más probabilidad de calificarlo.
               </div>
             </div>
             <div class="stat-box">
               <div class="stat-box-num">42 h</div>
-              <div class="stat-box-desc">
+              <div class="stat-box-desc" data-i18n="agentes.stat2">
                 Tiempo promedio de respuesta B2B tradicional frente a menos de 15 segundos con un agente Levitze.
               </div>
             </div>
@@ -373,28 +428,28 @@
           <div class="spec-bars">
             <div class="spec-row">
               <div class="spec-row-head">
-                <span>Calificación automática de leads inbound</span>
-                <strong>24/7 · Bilingüe</strong>
+                <span data-i18n="agentes.bar1">Calificación automática de leads inbound</span>
+                <strong data-i18n="agentes.bar1Val">24/7 · Bilingüe</strong>
               </div>
               <div class="spec-track"><div class="spec-fill" style="width: 96%;"></div></div>
             </div>
             <div class="spec-row">
               <div class="spec-row-head">
-                <span>Sincronización con CRM y agendado directo</span>
-                <strong>Tiempo real</strong>
+                <span data-i18n="agentes.bar2">Sincronización con CRM y agendado directo</span>
+                <strong data-i18n="agentes.bar2Val">Tiempo real</strong>
               </div>
               <div class="spec-track"><div class="spec-fill" style="width: 92%;"></div></div>
             </div>
             <div class="spec-row">
               <div class="spec-row-head">
-                <span>Transferencia a asesor con resumen técnico</span>
-                <strong>100% trazable</strong>
+                <span data-i18n="agentes.bar3">Transferencia a asesor con resumen técnico</span>
+                <strong data-i18n="agentes.bar3Val">100% trazable</strong>
               </div>
               <div class="spec-track"><div class="spec-fill" style="width: 100%;"></div></div>
             </div>
           </div>
 
-          <p class="source-footnote">
+          <p class="source-footnote" data-i18n="agentes.source">
             Fuente: Harvard Business Review, “The Short Life of Online Sales Leads”.
           </p>
         </div>
@@ -407,22 +462,22 @@
     <section id="videos" class="pillar-section" data-section-label="Videos con IA">
       <div class="container pillar-layout">
         <div class="pillar-content">
-          <div class="eyebrow">03 · Videos con IA &amp; Producción Audiovisual</div>
-          <h2 class="section-title">Videos corporativos y comerciales generados con IA</h2>
-          <p class="section-lead">
+          <div class="eyebrow" data-i18n="videos.eyebrow">03 · Videos con IA &amp; Producción Audiovisual</div>
+          <h2 class="section-title" data-i18n="videos.title">Videos corporativos y comerciales generados con IA</h2>
+          <p class="section-lead" data-i18n="videos.lead">
             El video capta la atención donde las fichas técnicas estáticas pasan desapercibidas. Producimos piezas audiovisuales industriales en español e inglés en una fracción del tiempo y costo de un rodaje tradicional.
           </p>
 
           <ul class="pillar-list">
-            <li>Videos de producto y demostración de aplicaciones industriales complejas.</li>
-            <li>Cápsulas corporativas y comerciales para ferias, LinkedIn, YouTube y sitio web.</li>
-            <li>Versiones bilingües (ES/EN) sincronizadas para mercados de México, LATAM y EE. UU.</li>
-            <li>Guionización técnica validada para hablar con precisión a ingenieros y gerentes de planta.</li>
+            <li data-i18n="videos.b1">Videos de producto y demostración de aplicaciones industriales complejas.</li>
+            <li data-i18n="videos.b2">Cápsulas corporativas y comerciales para ferias, LinkedIn, YouTube y sitio web.</li>
+            <li data-i18n="videos.b3">Versiones bilingües (ES/EN) sincronizadas para mercados de México, LATAM y EE. UU.</li>
+            <li data-i18n="videos.b4">Guionización técnica validada para hablar con precisión a ingenieros y gerentes de planta.</li>
           </ul>
 
           <div class="pillar-actions">
-            <a href="#contacto" class="btn btn-primary">Cotizar producción con IA</a>
-            <button type="button" class="btn btn-secondary" data-chat-section="videos">
+            <a href="#contacto" class="btn btn-primary" data-i18n="videos.cta1">Cotizar producción con IA</a>
+            <button type="button" class="btn btn-secondary" data-chat-section="videos" data-i18n="videos.cta2">
               Ver formatos con IA
             </button>
           </div>
@@ -430,36 +485,34 @@
 
         <div class="pillar-panel" aria-label="Formatos de Videos con IA e indicadores de impacto">
           <div class="panel-topbar">
-            <span class="panel-title">Formatos Audiovisuales IA</span>
+            <span class="panel-title" data-i18n="videos.panelTitle">Formatos Audiovisuales IA</span>
             <span class="panel-meta">4K · ES / EN</span>
           </div>
 
           <div class="filter-chips" id="video-format-tabs">
-            <button type="button" class="filter-chip is-active" data-video="producto">Producto</button>
-            <button type="button" class="filter-chip" data-video="corporativo">Corporativo</button>
-            <button type="button" class="filter-chip" data-video="explicativo">Explicativo</button>
+            <button type="button" class="filter-chip is-active" data-video="producto" data-i18n="videos.tabProducto">Producto</button>
+            <button type="button" class="filter-chip" data-video="corporativo" data-i18n="videos.tabCorporativo">Corporativo</button>
+            <button type="button" class="filter-chip" data-video="explicativo" data-i18n="videos.tabExplicativo">Explicativo</button>
           </div>
 
-          <div class="video-preview-stage" id="video-preview-stage">
-            <!-- Actualizado por app.js -->
-          </div>
+          <div class="video-preview-stage" id="video-preview-stage"></div>
 
           <div class="stat-grid stat-grid--3">
             <div class="stat-box">
               <div class="stat-box-num">82%</div>
-              <div class="stat-box-desc">Mayor permanencia en el sitio web</div>
+              <div class="stat-box-desc" data-i18n="videos.stat1">Mayor permanencia en el sitio web</div>
             </div>
             <div class="stat-box">
               <div class="stat-box-num">82%</div>
-              <div class="stat-box-desc">Incremento en tráfico calificado</div>
+              <div class="stat-box-desc" data-i18n="videos.stat2">Incremento en tráfico calificado</div>
             </div>
             <div class="stat-box">
               <div class="stat-box-num">85%</div>
-              <div class="stat-box-desc">Generación directa de leads B2B</div>
+              <div class="stat-box-desc" data-i18n="videos.stat3">Generación directa de leads B2B</div>
             </div>
           </div>
 
-          <p class="source-footnote">
+          <p class="source-footnote" data-i18n="videos.source">
             Fuente: Wyzowl, Video Marketing Statistics 2026.
           </p>
         </div>
@@ -472,22 +525,22 @@
     <section id="contenidos" class="pillar-section" data-section-label="Contenidos y Medios">
       <div class="container pillar-layout pillar-layout--reverse">
         <div class="pillar-content">
-          <div class="eyebrow">04 · Desarrollo de Contenidos &amp; Medios</div>
-          <h2 class="section-title">Estrategia editorial, revistas y publicidad B2B con rigor técnico</h2>
-          <p class="section-lead">
+          <div class="eyebrow" data-i18n="contenidos.eyebrow">04 · Desarrollo de Contenidos &amp; Medios</div>
+          <h2 class="section-title" data-i18n="contenidos.title">Estrategia editorial, revistas y publicidad B2B con rigor técnico</h2>
+          <p class="section-lead" data-i18n="contenidos.lead">
             El contenido bien desarrollado construye autoridad y confianza antes de la primera cotización. Escribimos y diseñamos activos editoriales que posicionan a tu empresa como líder de opinión industrial.
           </p>
 
           <ul class="pillar-list">
-            <li>Copywriting técnico: brochures, casos de éxito, artículos técnicos y páginas de producto.</li>
-            <li>Estrategia editorial para revistas especializadas, LinkedIn corporativo y campañas de email.</li>
-            <li>Campañas de publicidad B2B orientadas a posicionamiento de marca y captación de RFP.</li>
-            <li>Redacción bilingüe pensada para comités de compra binacionales en Norteamérica y LATAM.</li>
+            <li data-i18n="contenidos.b1">Copywriting técnico: brochures, casos de éxito, artículos técnicos y páginas de producto.</li>
+            <li data-i18n="contenidos.b2">Estrategia editorial para revistas especializadas, LinkedIn corporativo y campañas de email.</li>
+            <li data-i18n="contenidos.b3">Campañas de publicidad B2B orientadas a posicionamiento de marca y captación de RFP.</li>
+            <li data-i18n="contenidos.b4">Redacción bilingüe pensada para comités de compra binacionales en Norteamérica y LATAM.</li>
           </ul>
 
           <div class="pillar-actions">
-            <a href="#contacto" class="btn btn-primary">Planear estrategia editorial</a>
-            <button type="button" class="btn btn-secondary" data-chat-section="contenidos">
+            <a href="#contacto" class="btn btn-primary" data-i18n="contenidos.cta1">Planear estrategia editorial</a>
+            <button type="button" class="btn btn-secondary" data-chat-section="contenidos" data-i18n="contenidos.cta2">
               Preguntar sobre contenidos
             </button>
           </div>
@@ -495,37 +548,37 @@
 
         <div class="pillar-panel" aria-label="Indicadores de liderazgo de pensamiento B2B">
           <div class="panel-topbar">
-            <span class="panel-title">Impacto del Liderazgo Editorial</span>
+            <span class="panel-title" data-i18n="contenidos.panelTitle">Impacto del Liderazgo Editorial</span>
             <span class="panel-meta">Edelman–LinkedIn</span>
           </div>
 
           <div class="stat-grid stat-grid--3">
             <div class="stat-box">
               <div class="stat-box-num">73%</div>
-              <div class="stat-box-desc">Confían más en contenido técnico que en folletos comerciales</div>
+              <div class="stat-box-desc" data-i18n="contenidos.stat1">Confían más en contenido técnico que en folletos comerciales</div>
             </div>
             <div class="stat-box">
               <div class="stat-box-num">86%</div>
-              <div class="stat-box-desc">Invitarían a licitar (RFP) a marcas con insights consistentes</div>
+              <div class="stat-box-desc" data-i18n="contenidos.stat2">Invitarían a licitar (RFP) a marcas con insights consistentes</div>
             </div>
             <div class="stat-box">
               <div class="stat-box-num">60%</div>
-              <div class="stat-box-desc">Dispuestos a pagar un precio premium por liderazgo de marca</div>
+              <div class="stat-box-desc" data-i18n="contenidos.stat3">Dispuestos a pagar un precio premium por liderazgo de marca</div>
             </div>
           </div>
 
           <div class="deliverable-list">
             <div class="deliverable-item">
-              <strong>Artículos Técnicos &amp; Whitepapers</strong>
-              <span>SEO Industrial · ES/EN</span>
+              <strong data-i18n="contenidos.d1Title">Artículos Técnicos &amp; Whitepapers</strong>
+              <span data-i18n="contenidos.d1Meta">SEO Industrial · ES/EN</span>
             </div>
             <div class="deliverable-item">
-              <strong>Brochures &amp; Catálogos de Soluciones</strong>
-              <span>Ventas Consultivas</span>
+              <strong data-i18n="contenidos.d2Title">Brochures &amp; Catálogos de Soluciones</strong>
+              <span data-i18n="contenidos.d2Meta">Ventas Consultivas</span>
             </div>
             <div class="deliverable-item">
-              <strong>Pauta Digital, Revistas &amp; Newsletters</strong>
-              <span>Cobertura B2B</span>
+              <strong data-i18n="contenidos.d3Title">Pauta Digital, Revistas &amp; Newsletters</strong>
+              <span data-i18n="contenidos.d3Meta">Cobertura B2B</span>
             </div>
           </div>
         </div>
@@ -538,22 +591,22 @@
     <section id="mexico-industry" class="pillar-section" data-section-label="México Industry">
       <div class="container pillar-layout">
         <div class="pillar-content">
-          <div class="eyebrow">05 · México Industry</div>
-          <h2 class="section-title">Cobertura industrial, directorio y visibilidad en el sector manufacturero</h2>
-          <p class="section-lead">
+          <div class="eyebrow" data-i18n="mx.eyebrow">05 · México Industry</div>
+          <h2 class="section-title" data-i18n="mx.title">Cobertura industrial, directorio y visibilidad en el sector manufacturero</h2>
+          <p class="section-lead" data-i18n="mx.lead">
             Coloca tu marca directamente frente a los directivos, ingenieros y compradores de las plantas de manufactura en México a través del ecosistema de medios de México Industry.
           </p>
 
           <ul class="pillar-list">
-            <li>Presencia en canales editoriales y digitales para construir recordación y reputación industrial.</li>
-            <li>Perfil destacado en directorio especializado de proveedores para manufactura.</li>
-            <li>Publirreportajes, notas de prensa y contenido patrocinado para posicionamiento ejecutivo.</li>
-            <li>Soluciones de inbound marketing enfocadas en generar oportunidades comerciales calificadas.</li>
+            <li data-i18n="mx.b1">Presencia en canales editoriales y digitales para construir recordación y reputación industrial.</li>
+            <li data-i18n="mx.b2">Perfil destacado en directorio especializado de proveedores para manufactura.</li>
+            <li data-i18n="mx.b3">Publirreportajes, notas de prensa y contenido patrocinado para posicionamiento ejecutivo.</li>
+            <li data-i18n="mx.b4">Soluciones de inbound marketing enfocadas en generar oportunidades comerciales calificadas.</li>
           </ul>
 
           <div class="pillar-actions">
-            <a href="#contacto" class="btn btn-primary">Solicitar media kit</a>
-            <button type="button" class="btn btn-secondary" data-chat-section="mexico-industry">
+            <a href="#contacto" class="btn btn-primary" data-i18n="mx.cta1">Solicitar media kit</a>
+            <button type="button" class="btn btn-secondary" data-chat-section="mexico-industry" data-i18n="mx.cta2">
               Consultar espacios y pauta
             </button>
           </div>
@@ -561,35 +614,35 @@
 
         <div class="pillar-panel" aria-label="Industrias manufactureras cubiertas por México Industry">
           <div class="panel-topbar">
-            <span class="panel-title">Sectores Manufactureros Atendidos</span>
-            <span class="panel-meta">Cobertura Nacional MX</span>
+            <span class="panel-title" data-i18n="mx.panelTitle">Sectores Manufactureros Atendidos</span>
+            <span class="panel-meta" data-i18n="mx.panelMeta">Cobertura Nacional MX</span>
           </div>
 
-          <p class="section-lead" style="font-size: 0.92rem;">
+          <p class="section-lead" style="font-size: 0.92rem;" data-i18n="mx.panelDesc">
             Conectamos a proveedores de maquinaria, automatización, materiales, software y servicios industriales con plantas activas en los principales corredores manufactureros:
           </p>
 
           <div class="industry-tags">
-            <span class="industry-tag">Automotriz</span>
-            <span class="industry-tag">Aeroespacial</span>
-            <span class="industry-tag">Electrónica</span>
-            <span class="industry-tag">Dispositivos Médicos</span>
-            <span class="industry-tag">Metalmecánica</span>
-            <span class="industry-tag">Plásticos</span>
-            <span class="industry-tag">Empaque</span>
-            <span class="industry-tag">Alimentos y Bebidas</span>
-            <span class="industry-tag">Automatización</span>
-            <span class="industry-tag">Logística e Intralogística</span>
+            <span class="industry-tag" data-i18n="sectors.automotriz">Automotriz</span>
+            <span class="industry-tag" data-i18n="sectors.aeroespacial">Aeroespacial</span>
+            <span class="industry-tag" data-i18n="sectors.electronica">Electrónica</span>
+            <span class="industry-tag" data-i18n="sectors.medicos">Dispositivos Médicos</span>
+            <span class="industry-tag" data-i18n="sectors.metalmecanica">Metalmecánica</span>
+            <span class="industry-tag" data-i18n="sectors.plasticos">Plásticos</span>
+            <span class="industry-tag" data-i18n="sectors.empaque">Empaque</span>
+            <span class="industry-tag" data-i18n="sectors.alimentos">Alimentos y Bebidas</span>
+            <span class="industry-tag" data-i18n="sectors.automatizacion">Automatización</span>
+            <span class="industry-tag" data-i18n="sectors.logistica">Logística e Intralogística</span>
           </div>
 
           <div class="deliverable-list" style="margin-top: 22px;">
             <div class="deliverable-item">
-              <strong>Regiones clave</strong>
-              <span>Norte · Bajío · Occidente · Centro</span>
+              <strong data-i18n="mx.d1Title">Regiones clave</strong>
+              <span data-i18n="mx.d1Meta">Norte · Bajío · Occidente · Centro</span>
             </div>
             <div class="deliverable-item">
-              <strong>Audiencia ejecutiva</strong>
-              <span>Directores de Planta · Ingeniería · Compras</span>
+              <strong data-i18n="mx.d2Title">Audiencia ejecutiva</strong>
+              <span data-i18n="mx.d2Meta">Directores de Planta · Ingeniería · Compras</span>
             </div>
           </div>
         </div>
@@ -602,24 +655,24 @@
     <section id="contacto" class="contact-section" data-section-label="Contacto">
       <div class="container contact-grid">
         <div>
-          <div class="eyebrow">Contacto</div>
-          <h2 class="section-title">Construyamos tu motor de marketing industrial</h2>
-          <p class="section-lead">
+          <div class="eyebrow" data-i18n="contact.eyebrow">Contacto</div>
+          <h2 class="section-title" data-i18n="contact.title">Construyamos tu motor de marketing industrial</h2>
+          <p class="section-lead" data-i18n="contact.lead">
             Cuéntanos qué solución industrial vendes y a qué sector manufacturero te diriges. Diseñaremos la combinación adecuada de datos, contenidos, medios y agentes de IA.
           </p>
 
           <div class="contact-meta-list">
             <div class="contact-meta-item">
-              <span>Cobertura regional</span>
-              <strong>México · Latinoamérica · Estados Unidos (Binacional ES/EN)</strong>
+              <span data-i18n="contact.m1Label">Cobertura regional</span>
+              <strong data-i18n="contact.m1Val">México · Latinoamérica · Estados Unidos (Binacional ES/EN)</strong>
             </div>
             <div class="contact-meta-item">
-              <span>Oficina corporativa</span>
-              <strong>Brownsville, Texas · Operación en principales clusters industriales de México</strong>
+              <span data-i18n="contact.m2Label">Oficina corporativa</span>
+              <strong data-i18n="contact.m2Val">Brownsville, Texas · Operación en principales clusters industriales de México</strong>
             </div>
             <div class="contact-meta-item">
-              <span>Atención inmediata</span>
-              <strong>Asistente IA disponible 24/7 en la esquina inferior derecha</strong>
+              <span data-i18n="contact.m3Label">Atención inmediata</span>
+              <strong data-i18n="contact.m3Val">Asistente IA disponible 24/7 en la esquina inferior derecha</strong>
             </div>
           </div>
         </div>
@@ -628,46 +681,47 @@
           <form id="contact-form" class="form-grid" novalidate>
             <div class="form-grid-2">
               <div class="field">
-                <label for="contact-name">Nombre completo *</label>
-                <input id="contact-name" name="nombre" type="text" placeholder="Ej. Alejandro Mendoza" required />
+                <label for="contact-name" data-i18n="contact.fName">Nombre completo *</label>
+                <input id="contact-name" name="nombre" type="text" placeholder="Ej. Alejandro Mendoza" data-i18n-placeholder="contact.fNamePh" required />
               </div>
               <div class="field">
-                <label for="contact-company">Empresa *</label>
-                <input id="contact-company" name="empresa" type="text" placeholder="Ej. Precisión CNC Industrial" required />
+                <label for="contact-company" data-i18n="contact.fCompany">Empresa *</label>
+                <input id="contact-company" name="empresa" type="text" placeholder="Ej. Precisión CNC Industrial" data-i18n-placeholder="contact.fCompanyPh" required />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="field">
-                <label for="contact-email">Correo corporativo *</label>
-                <input id="contact-email" name="correo" type="email" placeholder="nombre@empresa.com" required />
+                <label for="contact-email" data-i18n="contact.fEmail">Correo corporativo *</label>
+                <input id="contact-email" name="correo" type="email" placeholder="nombre@empresa.com" data-i18n-placeholder="contact.fEmailPh" required />
               </div>
               <div class="field">
-                <label for="contact-service">Servicio principal de interés</label>
+                <label for="contact-service" data-i18n="contact.fService">Servicio principal de interés</label>
                 <select id="contact-service" name="servicio">
-                  <option value="Prospekta B2B">Prospekta B2B (Bases de datos y prospección)</option>
-                  <option value="Agentes de IA & Automatización">Agentes de IA &amp; Automatización</option>
-                  <option value="Videos con IA & Producción Audiovisual">Videos con IA &amp; Producción Audiovisual</option>
-                  <option value="Desarrollo de Contenidos & Medios">Desarrollo de Contenidos &amp; Medios</option>
-                  <option value="México Industry">México Industry (Pauta y Directorio)</option>
-                  <option value="Programa Integral B2B">Programa Integral B2B Industrial</option>
+                  <option value="Prospekta B2B" data-i18n="contact.opt1">Prospekta B2B (Bases de datos y prospección)</option>
+                  <option value="Agentes de IA & Automatización" data-i18n="contact.opt2">Agentes de IA &amp; Automatización</option>
+                  <option value="Videos con IA & Producción Audiovisual" data-i18n="contact.opt3">Videos con IA &amp; Producción Audiovisual</option>
+                  <option value="Desarrollo de Contenidos & Medios" data-i18n="contact.opt4">Desarrollo de Contenidos &amp; Medios</option>
+                  <option value="México Industry" data-i18n="contact.opt5">México Industry (Pauta y Directorio)</option>
+                  <option value="Programa Integral B2B" data-i18n="contact.opt6">Programa Integral B2B Industrial</option>
                 </select>
               </div>
             </div>
 
             <div class="field">
-              <label for="contact-message">¿Qué vendes y a qué industria le vendes? *</label>
+              <label for="contact-message" data-i18n="contact.fMsg">¿Qué vendes y a qué industria le vendes? *</label>
               <textarea
                 id="contact-message"
                 name="mensaje"
                 placeholder="Describe brevemente tu oferta industrial, mercado objetivo o metas comerciales..."
+                data-i18n-placeholder="contact.fMsgPh"
                 required
               ></textarea>
             </div>
 
             <div class="form-footer">
-              <span class="form-note">Respuesta comercial en menos de 1 día hábil.</span>
-              <button type="submit" class="btn btn-primary" id="contact-submit">
+              <span class="form-note" data-i18n="contact.fNote">Respuesta comercial en menos de 1 día hábil.</span>
+              <button type="submit" class="btn btn-primary" id="contact-submit" data-i18n="contact.fSubmit">
                 Enviar solicitud
               </button>
             </div>
@@ -686,13 +740,13 @@
     <div class="container footer-inner">
       <div class="footer-copy">© 2026 Levitze · B2B Industrial Marketing</div>
       <div class="footer-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#prospekta">Prospekta B2B</a>
-        <a href="#agentes">Agentes IA</a>
-        <a href="#videos">Videos IA</a>
-        <a href="#contenidos">Contenidos</a>
-        <a href="#mexico-industry">México Industry</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#inicio" data-i18n="nav.inicio">Inicio</a>
+        <a href="#prospekta" data-i18n="nav.prospekta">Prospekta B2B</a>
+        <a href="#agentes" data-i18n="nav.agentes">Agentes IA</a>
+        <a href="#videos" data-i18n="nav.videos">Videos IA</a>
+        <a href="#contenidos" data-i18n="nav.contenidos">Contenidos</a>
+        <a href="#mexico-industry" data-i18n="nav.mexicoIndustry">México Industry</a>
+        <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
       </div>
     </div>
   </footer>
@@ -701,7 +755,6 @@
        WIDGET DE CHATBOT FLOTANTE INTERACTIVO (Conectado a n8n Webhook)
        ====================================================================== -->
   <div class="chatbot-root" id="levitze-chatbot">
-    <!-- Panel de conversación -->
     <section
       class="chat-panel"
       id="chat-panel"
@@ -713,11 +766,12 @@
           <div class="chat-avatar" aria-hidden="true">L</div>
           <div class="chat-title-wrap">
             <h2 class="chat-title">
-              Asistente Levitze IA
-              <span class="chat-status-dot" title="En línea"></span>
+              <span data-i18n="chat.title">Asistente Levitze IA</span>
+              <span class="chat-status-dot" id="chat-status-dot" title="En línea"></span>
             </h2>
             <div class="chat-context-pill">
-              Sección activa: <strong id="chat-active-section-label">Inicio</strong>
+              <span data-i18n="chat.activeSectionPrefix">Sección activa:</span>
+              <strong id="chat-active-section-label">Inicio</strong>
             </div>
           </div>
         </div>
@@ -734,13 +788,9 @@
         </button>
       </header>
 
-      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-        <!-- Mensajes generados dinámicamente por app.js -->
-      </div>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
 
-      <div class="chat-quick-replies" id="chat-quick-replies" aria-label="Sugerencias rápidas">
-        <!-- Chips contextuales generados según la sección activa -->
-      </div>
+      <div class="chat-quick-replies" id="chat-quick-replies" aria-label="Sugerencias rápidas"></div>
 
       <form class="chat-form" id="chat-form">
         <input
@@ -748,6 +798,7 @@
           class="chat-input"
           id="chat-input"
           placeholder="Escribe tu consulta sobre Levitze..."
+          data-i18n-placeholder="chat.inputPh"
           autocomplete="off"
           aria-label="Escribe tu mensaje"
         />
@@ -760,7 +811,6 @@
       </form>
     </section>
 
-    <!-- Burbuja de saludo proactivo -->
     <div
       class="chat-proactive-bubble"
       id="chat-proactive-bubble"
@@ -780,7 +830,6 @@
       <p class="proactive-bubble-text" id="proactive-bubble-text"></p>
     </div>
 
-    <!-- Botón flotante lanzador -->
     <button
       type="button"
       class="chat-launcher"

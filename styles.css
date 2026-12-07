@@ -1,15 +1,28 @@
 /* ==========================================================================
    LEVITZE — B2B Industrial Marketing
-   Design System: Matte Carbon & Machined Steel with Precision Signal Copper
+   Design System: Dark (Matte Carbon) & Light (Architectural Alabaster)
    ========================================================================== */
 
 :root {
-  /* Core Surfaces */
+  color-scheme: dark;
+
+  /* Core Surfaces — Dark Default */
   --bg-base: #090c10;
   --bg-elevated: #0f141b;
   --bg-surface: #151c26;
   --bg-surface-hover: #1b2431;
   --bg-inset: #0c1016;
+  --bg-input-focus: #0e131a;
+  --header-bg: rgba(9, 12, 16, 0.84);
+  --header-bg-scrolled: rgba(9, 12, 16, 0.96);
+  --hover-tint: rgba(255, 255, 255, 0.05);
+  --active-tint: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+
+  /* Hero Atmospheric Accents */
+  --hero-glow-primary: rgba(224, 93, 38, 0.09);
+  --hero-glow-secondary: rgba(56, 130, 246, 0.06);
+  --contact-glow: rgba(224, 93, 38, 0.08);
 
   /* Borders & Hairlines */
   --border-subtle: rgba(226, 232, 240, 0.08);
@@ -21,14 +34,25 @@
   --text-secondary: #a1b0c4;
   --text-muted: #6f8097;
 
-  /* Brand Accents — Precision Industrial Signal Copper & Steel */
+  /* Brand Accents — Precision Industrial Signal Copper */
   --accent: #e05d26;
   --accent-hover: #f06d36;
   --accent-soft: rgba(224, 93, 38, 0.12);
   --accent-steel: #3882f6;
   --accent-steel-soft: rgba(56, 130, 246, 0.12);
+
+  /* Semantic Status & Feedback */
   --success: #22c55e;
   --success-soft: rgba(34, 197, 94, 0.14);
+  --success-border: rgba(34, 197, 94, 0.32);
+  --success-text: #dcfce7;
+  --error-bg: rgba(239, 68, 68, 0.13);
+  --error-border: rgba(239, 68, 68, 0.36);
+  --error-text: #fecaca;
+
+  /* Chat Launcher Badge */
+  --badge-bg: #f8fafc;
+  --badge-text: #090c10;
 
   /* Typography Families */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -46,9 +70,69 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-launcher: 0 12px 28px rgba(0, 0, 0, 0.52);
 
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   LIGHT THEME TOKENS ([data-theme="light"])
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces — Architectural Light Alabaster & Brushed Steel */
+  --bg-base: #f8fafc;
+  --bg-elevated: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f8fafc;
+  --bg-inset: #eef2f6;
+  --bg-input-focus: #ffffff;
+  --header-bg: rgba(248, 250, 252, 0.88);
+  --header-bg-scrolled: rgba(248, 250, 252, 0.97);
+  --hover-tint: rgba(15, 23, 42, 0.05);
+  --active-tint: rgba(15, 23, 42, 0.08);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+
+  /* Subtle Light Atmospheric Accents */
+  --hero-glow-primary: rgba(217, 82, 27, 0.08);
+  --hero-glow-secondary: rgba(37, 99, 235, 0.05);
+  --contact-glow: rgba(217, 82, 27, 0.06);
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-medium: rgba(15, 23, 42, 0.16);
+  --border-strong: rgba(15, 23, 42, 0.28);
+
+  /* Typography Colors (High Contrast WCAG AA+) */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Brand Accents tuned for crisp light-mode contrast */
+  --accent: #d4511b;
+  --accent-hover: #bc4412;
+  --accent-soft: rgba(212, 81, 27, 0.1);
+
+  /* Semantic Status & Feedback */
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.11);
+  --success-border: rgba(21, 128, 61, 0.28);
+  --success-text: #14532d;
+  --error-bg: rgba(220, 38, 38, 0.09);
+  --error-border: rgba(220, 38, 38, 0.3);
+  --error-text: #991b1b;
+
+  /* Chat Launcher Badge */
+  --badge-bg: #0f172a;
+  --badge-text: #ffffff;
+
+  /* Elevation tuned for light backgrounds */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.16);
+  --shadow-launcher: 0 10px 24px rgba(15, 23, 42, 0.24);
 }
 
 /* Reset & Base */
@@ -71,6 +155,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 img, svg {
@@ -166,6 +251,12 @@ button {
   transform: translateY(1px);
 }
 
+.btn:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn-primary {
   background-color: var(--accent);
   color: #ffffff;
@@ -196,17 +287,17 @@ button {
 
 .btn-ghost:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--hover-tint);
   border-color: var(--border-medium);
 }
 
 .btn-sm {
-  padding: 9px 15px;
-  font-size: 0.84rem;
+  padding: 8px 14px;
+  font-size: 0.82rem;
 }
 
 /* ==========================================================================
-   HEADER
+   HEADER & CONTROLS (Language ES|EN + Theme Light/Dark)
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -215,7 +306,7 @@ button {
   right: 0;
   height: var(--header-height);
   z-index: 900;
-  background-color: rgba(9, 12, 16, 0.84);
+  background-color: var(--header-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
@@ -223,7 +314,7 @@ button {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(9, 12, 16, 0.96);
+  background-color: var(--header-bg-scrolled);
   border-bottom-color: var(--border-medium);
 }
 
@@ -232,13 +323,13 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   flex-shrink: 0;
 }
 
@@ -256,7 +347,7 @@ button {
 }
 
 .brand-wordmark {
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   color: var(--text-primary);
@@ -265,15 +356,15 @@ button {
 .brand-sub {
   display: none;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
   border-left: 1px solid var(--border-medium);
-  padding-left: 10px;
+  padding-left: 9px;
   text-transform: uppercase;
 }
 
-@media (min-width: 1240px) {
+@media (min-width: 1320px) {
   .brand-sub {
     display: inline-block;
   }
@@ -282,10 +373,10 @@ button {
 .main-nav {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1140px) {
   .main-nav {
     display: flex;
   }
@@ -293,8 +384,8 @@ button {
 
 .nav-link {
   position: relative;
-  padding: 7px 10px;
-  font-size: 0.83rem;
+  padding: 7px 8px;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
@@ -304,19 +395,19 @@ button {
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--hover-tint);
 }
 
 .nav-link.is-active {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--active-tint);
 }
 
 .nav-link.is-active::after {
   content: '';
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 8px;
+  right: 8px;
   bottom: 2px;
   height: 2px;
   background-color: var(--accent);
@@ -326,15 +417,106 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+/* Language Switcher (ES | EN) */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  gap: 2px;
+}
+
+.lang-btn {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.is-active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.lang-divider {
+  width: 1px;
+  height: 12px;
+  background-color: var(--border-medium);
+  pointer-events: none;
+}
+
+/* Theme Toggle (Light / Dark) */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface-hover);
+}
+
+.theme-toggle .theme-label {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .theme-toggle .theme-label {
+    display: inline;
+  }
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+[data-theme="light"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="light"] .theme-icon-moon {
+  display: none;
 }
 
 .header-cta {
   display: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 760px) {
   .header-cta {
     display: inline-flex;
   }
@@ -344,15 +526,15 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   color: var(--text-primary);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1140px) {
   .mobile-menu-btn {
     display: none;
   }
@@ -395,8 +577,8 @@ button {
   position: relative;
   padding: calc(var(--header-height) + 64px) 0 88px;
   background:
-    radial-gradient(ellipse 80% 55% at 75% 15%, rgba(224, 93, 38, 0.09), transparent 65%),
-    radial-gradient(ellipse 65% 50% at 15% 85%, rgba(56, 130, 246, 0.06), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 75% 15%, var(--hero-glow-primary), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 15% 85%, var(--hero-glow-secondary), transparent 65%),
     var(--bg-base);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -463,7 +645,7 @@ button {
   line-height: 1.4;
 }
 
-/* Hero Architectural Architecture Card (Right Panel) */
+/* Hero Architectural Panel */
 .hero-visual {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-medium);
@@ -636,6 +818,7 @@ button {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   transition: transform 220ms var(--ease-out),
               border-color 220ms var(--ease-out),
               background-color 220ms var(--ease-out);
@@ -727,7 +910,7 @@ button {
 }
 
 /* ==========================================================================
-   DEEP-DIVE SERVICE SECTIONS (#prospekta, #agentes, #videos, #contenidos, #mexico-industry)
+   DEEP-DIVE SERVICE SECTIONS
    ========================================================================== */
 .pillar-section {
   padding: 100px 0;
@@ -791,7 +974,6 @@ button {
   gap: 12px;
 }
 
-/* Interactive Architectural Panels on each service */
 .pillar-panel {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
@@ -825,7 +1007,6 @@ button {
   color: var(--text-muted);
 }
 
-/* Prospekta Data Preview Table */
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -886,6 +1067,7 @@ button {
 .verified-tag {
   font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   color: var(--success);
   background-color: var(--success-soft);
   padding: 4px 8px;
@@ -893,7 +1075,6 @@ button {
   white-space: nowrap;
 }
 
-/* Stat Grid (Agentes, Videos, Contenidos) */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -969,7 +1150,6 @@ button {
   border-radius: 3px;
 }
 
-/* Video Formats Selector */
 .video-preview-stage {
   background-color: var(--bg-inset);
   border: 1px solid var(--border-subtle);
@@ -1007,6 +1187,12 @@ button {
   gap: 6px;
 }
 
+@media (max-width: 540px) {
+  .video-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .timeline-seg {
   padding: 8px 10px;
   border-radius: 4px;
@@ -1023,7 +1209,6 @@ button {
   margin-bottom: 2px;
 }
 
-/* Editorial Content Deliverables */
 .deliverable-list {
   display: grid;
   gap: 10px;
@@ -1051,7 +1236,6 @@ button {
   color: var(--text-muted);
 }
 
-/* Industries Matrix (#mexico-industry) */
 .industry-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1086,7 +1270,7 @@ button {
 .contact-section {
   padding: 100px 0 88px;
   background:
-    radial-gradient(ellipse 65% 50% at 85% 90%, rgba(224, 93, 38, 0.08), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 90%, var(--contact-glow), transparent 65%),
     var(--bg-base);
 }
 
@@ -1132,7 +1316,7 @@ button {
 }
 
 .contact-form-card {
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-lg);
   padding: 32px;
@@ -1188,7 +1372,7 @@ button {
 .field textarea:focus {
   outline: none;
   border-color: var(--accent);
-  background-color: #0e131a;
+  background-color: var(--bg-input-focus);
 }
 
 .field textarea {
@@ -1217,8 +1401,14 @@ button {
   border-radius: var(--radius-sm);
   font-size: 0.88rem;
   background-color: var(--success-soft);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  color: #dcfce7;
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.form-feedback.is-error {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
 }
 
 .form-feedback.is-visible {
@@ -1230,7 +1420,7 @@ button {
    ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  background-color: var(--bg-inset);
+  background-color: var(--bg-elevated);
   padding: 36px 0;
 }
 
@@ -1260,7 +1450,7 @@ button {
 }
 
 /* ==========================================================================
-   FLOATING PROACTIVE CHATBOT WIDGET (n8n Webhook Connected)
+   FLOATING PROACTIVE CHATBOT WIDGET (Dark & Light Adaptive)
    ========================================================================== */
 .chatbot-root {
   position: fixed;
@@ -1340,7 +1530,7 @@ button {
 }
 
 .proactive-close:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--hover-tint);
   color: var(--text-primary);
 }
 
@@ -1350,12 +1540,12 @@ button {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: var(--accent);
   color: #ffffff;
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+  box-shadow: var(--shadow-launcher);
   transition: transform 180ms var(--ease-out), background-color 180ms ease;
 }
 
@@ -1372,8 +1562,8 @@ button {
   height: 21px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
-  background-color: #f8fafc;
-  color: var(--bg-base);
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
@@ -1495,7 +1685,7 @@ button {
 }
 
 .chat-close-btn:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--hover-tint);
   color: var(--text-primary);
 }
 
@@ -1515,7 +1705,7 @@ button {
 }
 
 .chat-messages::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 
@@ -1576,9 +1766,9 @@ button {
 }
 
 .chat-msg--error .chat-bubble {
-  background-color: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.35);
-  color: #fecaca;
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
 }
 
 .chat-time {
@@ -1682,6 +1872,7 @@ button {
 .chat-input:focus {
   outline: none;
   border-color: var(--accent);
+  background-color: var(--bg-input-focus);
 }
 
 .chat-send-btn {
@@ -1706,7 +1897,7 @@ button {
   cursor: not-allowed;
 }
 
-/* Mobile Chat Overrides */
+/* Mobile Overrides */
 @media (max-width: 520px) {
   .chatbot-root {
     right: 14px;
