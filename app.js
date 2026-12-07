@@ -1159,6 +1159,7 @@
         servicio,
         que_vende,
         idioma: appState.lang,
+        idioma_web: appState.lang,
         seccion: 'Contacto',
         url: window.location.href
       };
@@ -1573,6 +1574,7 @@
       historial,
       seccion: chatState.activeSection,
       idioma: appState.lang,
+      idioma_web: appState.lang,
       url: window.location.href,
       titulo: document.title
     };

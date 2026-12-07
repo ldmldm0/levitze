@@ -23,6 +23,7 @@ Payload JSON enviado por cada mensaje del chatbot:
   "historial": [],
   "seccion": "prospekta",
   "idioma": "es",
+  "idioma_web": "es",
   "url": "https://...",
   "titulo": "Levitze — B2B Industrial Marketing | México y Latinoamérica"
 }
@@ -39,8 +40,11 @@ Payload JSON enviado desde el formulario de contacto (`#contacto`):
   "servicio": "...",
   "que_vende": "...",
   "idioma": "es",
+  "idioma_web": "es",
   "seccion": "Contacto",
   "url": "https://..."
 }
 ```
 Espera una respuesta JSON con `"ok": true` para mostrar la confirmación en el idioma activo y limpiar el formulario.
+
+Consulta [`n8n-system-prompt.md`](./n8n-system-prompt.md) para ver el System Prompt recomendado con detección automática de idioma y respaldo en `{{ $json.idioma_web }}`.
